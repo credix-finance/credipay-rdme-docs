@@ -44,7 +44,7 @@ Cada linha representa uma transação dentro de um desembolso — um par de **NF
 | **Numero NF** | Na NF-e, os 7 últimos dígitos do número da nota, extraídos da Chave NF. Útil para consulta rápida sem digitar a chave inteira. |
 | **Tipo Transacao**              | Natureza do lançamento. Veja [Tipos de transação](#tipos-de-transação).                                                                                        |
 | **Valor BRL**                   | Valor em reais. Positivo = pago pela CrediPay. Negativo = cobrado pela CrediPay. A soma de todos os valores de um mesmo _Referencia_ = valor total da TED/PIX. |
-| **Desembolsado em**             | Data em que a transferência foi efetivamente realizada.                                                                                                        |
+| **Desembolsado em**             | Data do pagamento. Nos repasses do fundo para vendas sem antecipação, use essa data para localizar o crédito no extrato.                                                                                                        |
 | **Vencimento**                  | Data de vencimento da duplicata, conforme acordado entre vendedor e comprador.                                                                                 |
 | **Total parcelas na NF**        | Quantidade total de duplicatas geradas para esta NF. Ex.: `2` = NF parcelada em 2 boletos.                                                                     |
 | **Numero ordem**                | Identificador externo do pedido no ERP do vendedor (`orderExternalId`). Use para cruzar com seus pedidos internos.                                             |
