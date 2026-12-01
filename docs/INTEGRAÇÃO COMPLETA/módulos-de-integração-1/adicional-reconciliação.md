@@ -78,7 +78,7 @@ Abaixo, um descritivo dos campos presentes no objeto da resposta:
 
 * **referenceCode:** Identificador da transferência bancária
 * **totalAmountCents:** Valor total da transferência, em centavos
-* **disbursedAt:** Data da transferência
+* **disbursedAt:** Data de liquidação registrada pela CrediPay. Quando o BTG informa apenas a data, a CrediPay atribui um horário técnico. Consulte o extrato para confirmar quando o dinheiro entrou na conta.
 * **seller:** Dados do vendedor (destinatário da transferência)
 * **payer:** Dados do pagador (originário da transferência)
 * **transactions:** Transações que estão sendo pagas ou cobradas dentro desta transferência
