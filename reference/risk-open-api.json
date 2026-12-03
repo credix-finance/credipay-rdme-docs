@@ -605,25 +605,24 @@
         "properties": {
           "buyerTaxIds": {
             "items": {
-              "type": "string",
-              "maxLength": 14,
-              "minLength": 14
+              "type": "string"
             },
             "type": "array",
             "title": "Buyer Tax ID",
-            "description": "Valid Brazilian CNPJ with 14 characters",
+            "description": "Brazilian CNPJ, numeric or alphanumeric. Punctuation is stripped and missing leading zeros are restored; the check digits must match. One invalid CNPJ rejects the whole batch",
             "examples": [
-              "12345678000199"
+              [
+                "11222333000181",
+                "12ABC34501DE35"
+              ]
             ]
           },
           "sellerTaxId": {
             "type": "string",
-            "maxLength": 14,
-            "minLength": 14,
             "title": "Seller Tax ID",
-            "description": "Valid Brazilian CNPJ with 14 characters",
+            "description": "Brazilian CNPJ, numeric or alphanumeric. Punctuation is stripped and missing leading zeros are restored; the check digits must match",
             "examples": [
-              "12345678000199"
+              "11444777000161"
             ]
           },
           "onboard": {
@@ -748,22 +747,19 @@
         "properties": {
           "buyerTaxId": {
             "type": "string",
-            "maxLength": 14,
-            "minLength": 14,
             "title": "Buyer Tax ID",
-            "description": "Valid Brazilian CNPJ with 14 characters",
+            "description": "Brazilian CNPJ, numeric or alphanumeric. Punctuation is stripped and missing leading zeros are restored; the check digits must match",
             "examples": [
-              "12345678000199"
+              "11222333000181",
+              "12ABC34501DE35"
             ]
           },
           "sellerTaxId": {
             "type": "string",
-            "maxLength": 14,
-            "minLength": 14,
             "title": "Seller Tax ID",
-            "description": "Valid Brazilian CNPJ with 14 characters",
+            "description": "Brazilian CNPJ, numeric or alphanumeric. Punctuation is stripped and missing leading zeros are restored; the check digits must match",
             "examples": [
-              "12345678000199"
+              "11444777000161"
             ]
           },
           "onboard": {
@@ -3388,22 +3384,19 @@
         "properties": {
           "buyerTaxId": {
             "type": "string",
-            "maxLength": 14,
-            "minLength": 14,
             "title": "Buyer Tax ID",
-            "description": "Valid Brazilian CNPJ with 14 characters",
+            "description": "Brazilian CNPJ, numeric or alphanumeric. Punctuation is stripped and missing leading zeros are restored; the check digits must match",
             "examples": [
-              "12345678901234"
+              "11222333000181",
+              "12ABC34501DE35"
             ]
           },
           "sellerTaxId": {
             "type": "string",
-            "maxLength": 14,
-            "minLength": 14,
             "title": "Seller Tax ID",
-            "description": "Valid Brazilian CNPJ with 14 characters",
+            "description": "Brazilian CNPJ, numeric or alphanumeric. Punctuation is stripped and missing leading zeros are restored; the check digits must match",
             "examples": [
-              "09876543210987"
+              "11444777000161"
             ]
           },
           "notification": {
