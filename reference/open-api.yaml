@@ -2373,7 +2373,6 @@ components:
             - FullyRefunded
             - WaitingForOtp
             - PartiallyCaptured
-            - WaitingForQuote
             - AwaitingBuyerPayment
             - Scheduled
             - Processing
@@ -2413,7 +2412,6 @@ components:
             - FullyRefunded
             - WaitingForOtp
             - PartiallyCaptured
-            - WaitingForQuote
         invoice:
           description: Campo obsoleto. Use `invoices`.
           deprecated: true
@@ -2617,7 +2615,6 @@ components:
               - FullyRefunded
               - WaitingForOtp
               - PartiallyCaptured
-              - WaitingForQuote
               - AwaitingBuyerPayment
               - Scheduled
               - Processing
@@ -2647,7 +2644,6 @@ components:
             - FullyRefunded
             - WaitingForOtp
             - PartiallyCaptured
-            - WaitingForQuote
         id:
           type: string
           description: ID do pedido.
@@ -2756,7 +2752,6 @@ components:
             - FullyRefunded
             - WaitingForOtp
             - PartiallyCaptured
-            - WaitingForQuote
             - AwaitingBuyerPayment
             - Scheduled
             - Processing
