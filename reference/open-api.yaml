@@ -2149,6 +2149,25 @@ components:
         - accountNumber
         - accountDigit
         - bankIdentificationCode
+    RepaymentItemDto:
+      type: object
+      properties:
+        type:
+          type: string
+          description: >-
+            Tipo da parcela do valor do boleto: orderValue é o valor do pedido;
+            buyerFee é a taxa de serviço cobrada do comprador.
+          example: buyerFee
+          enum:
+            - orderValue
+            - buyerFee
+        amountCents:
+          type: number
+          description: Valor desta parcela em centavos.
+          example: 13278
+      required:
+        - type
+        - amountCents
     RepaymentResponseDto:
       type: object
       properties:
@@ -2245,6 +2264,14 @@ components:
           type: number
           description: Percentual fixo de multa por atraso.
           example: 0.1
+        items:
+          description: >-
+            Parcelas que compõem o valor do boleto, como o valor do pedido e a
+            taxa de serviço do comprador. Lista vazia quando o pagamento não as
+            registra.
+          type: array
+          items:
+            $ref: '#/components/schemas/RepaymentItemDto'
       required:
         - id
         - pdfUrl
@@ -2260,6 +2287,7 @@ components:
         - payee
         - monthlyLateFeeRate
         - fixedLateFeePercentage
+        - items
     OrderErrorDto:
       type: object
       properties:
