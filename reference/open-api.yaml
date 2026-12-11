@@ -104,6 +104,12 @@ paths:
         pode retornar outras notas do mesmo emitente
 
         - Número da nota fiscal (`nNF`, até 10 dígitos — busca parcial)
+
+
+        Os resultados podem levar alguns segundos para refletir pedidos
+        recém-criados ou alterados. Não use esta busca para verificar se um
+        pedido já existe; para consultar um pedido específico use `GET
+        /v2/orders/{id}`.
       operationId: OrdersController_searchOrders
       parameters: []
       requestBody:
