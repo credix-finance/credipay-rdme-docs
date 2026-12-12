@@ -91,6 +91,7 @@ Don't use the `eligible` field. It is deprecated and does not reflect all restri
     * Subtitle: "Limite disponível: R$ 48.000,00" (Available credit: R$ 48,000.00)
     * Credit notice: **[Credit notice — text pending from Credix Legal]**
 
+    ![Boleto a prazo panel for an approved buyer](https://files.readme.io/b7acbd979a720292b0a45fd2d51d1073890382f125b55beddf47987719871b15-boleto-a-prazo-painel_aprovado.png)
 
     **What to call:** When the buyer completes the purchase using your checkout button, call [`POST /v2/orders`](https://docs.credipay.credix.finance/reference/post-create-order) with the selected or fixed installment schedule.
   </Tab>
@@ -106,6 +107,7 @@ Don't use the `eligible` field. It is deprecated and does not reflect all restri
     * Button: "Pedir aumento de limite" (Request a credit limit increase)
     * After the request: "Estamos avaliando o aumento do seu limite. Você pode escolher outra forma de pagamento enquanto isso." (We're reviewing your request for a credit limit increase. You can choose another payment method in the meantime.)
 
+    ![Boleto a prazo panel when available credit is below the cart total](https://files.readme.io/f619329e54e9f3493571be40fedf3e8993b047c2007842f7b8f21250c2b680f2-boleto-a-prazo-painel_limite_abaixo.png)
 
     **What to call:** Submit a [credit limit increase request](https://docs.credipay.credix.finance/reference/credit_limit_increase_request_risk_engine_credit_limit_increase_request_post) for the difference between the cart total and the available credit. The result arrives through the `credit-limit.increase.finished` webhook. Then look up the buyer again. See [Requesting a credit limit increase](doc:11-solicitação-de-aumento-de-limite-de-crédito).
   </Tab>
@@ -125,6 +127,7 @@ Don't use the `eligible` field. It is deprecated and does not reflect all restri
 
     **Buyer-facing text:** "Estamos analisando seu crédito. Isso costuma levar alguns minutos. Você pode escolher outra forma de pagamento ou finalizar a compra mais tarde." (We're reviewing your credit. This usually takes a few minutes. You can choose another payment method or complete your purchase later.)
 
+    ![Boleto a prazo panel while the credit assessment is in progress](https://files.readme.io/6c15b9c925695705f62f2378b481dfd76d3c0fd8d2dba694b2d59f18f2d48e44-boleto-a-prazo-painel_em_analise.png)
 
     **What to call:** Wait for the `credit-limit.underwrite.finished` webhook, then look up the buyer again.
   </Tab>
@@ -139,6 +142,7 @@ Don't use the `eligible` field. It is deprecated and does not reflect all restri
     * "O Boleto a prazo não está disponível para este CNPJ." (Boleto a prazo is not available for this CNPJ.)
     * Default reason: "O comprador não atende aos critérios atuais de crédito." (The buyer does not meet the current credit criteria.)
 
+    ![Boleto a prazo panel for a buyer who is not approved](https://files.readme.io/9bb97f6cf8340ce97281d6a4279d256f2621aeeddac2a1f985b09a41736e175e-boleto-a-prazo-painel_nao_aprovado.png)
 
     **What to call:** No additional API call.
   </Tab>
@@ -154,6 +158,7 @@ Don't use the `eligible` field. It is deprecated and does not reflect all restri
     * "Pague as parcelas em aberto para voltar a usar o Boleto a prazo." (Pay your outstanding installments to use Boleto a prazo again.)
     * Link: "Ver parcelas" (View installments)
 
+    ![Boleto a prazo panel for a buyer with an overdue installment](https://files.readme.io/2578c319e26ef5da204ab4b79216272695ab7f73e710e88a83bf5d21f527d0fa-boleto-a-prazo-painel_atraso.png)
 
     **What to call:** No additional API call. There is no webhook for this restriction, so look up the buyer at every checkout.
   </Tab>
@@ -200,4 +205,5 @@ Add a page to the buyer's account area that shows their credit limit and open bo
 * **Credit limit:** Use `creditLimitAmountCents` and `availableCreditLimitAmountCents` from [`GET /v2/buyers?taxId=`](https://docs.credipay.credix.finance/reference/buyerscontroller_getbuyers).
 * **Open boletos:** Call [`POST /v2/repayments/search`](https://docs.credipay.credix.finance/reference/repaymentscontroller_searchrepayments) with the buyer's CNPJ in `buyerTaxIds` and the status `Open`. For each boleto, show the due date, amount and PDF link. The PDF link arrives through the `repayment.created` webhook. See [Receiving boletos](doc:receber-boletos).
 
+![Credit limit and open boletos page](https://files.readme.io/78b3750381212689f587a58f828ae80af0123b69c139d87d0de483da3ed62241-boleto-a-prazo-pagina_limite.png)
 
