@@ -16,19 +16,19 @@ The integration has three stages: the credit assessment before checkout, the pay
 ```mermaid
 flowchart LR
   subgraph A["1. Before checkout"]
-    a1["Buyer signs up or logs in"] --> a2["You request a credit assessment"]
-    a2 --> a3["You receive the result by webhook"]
+    a1["Buyer signs up<br>or logs in"] --> a2["You request<br>the assessment"]
+    a2 --> a3["Result arrives<br>by webhook"]
   end
   subgraph B["2. At checkout"]
-    b1["You look up the buyer"] --> b2{"Buyer state"}
-    b2 --> b3["You display the option based on the buyer's state"]
-    b3 --> b4["Buyer completes checkout: you create the order"]
+    b1["You look up<br>the buyer"] --> b2{"Buyer state"}
+    b2 --> b3["You show the option<br>for that state"]
+    b3 --> b4["Buyer pays:<br>you create the order"]
   end
   subgraph C["3. After the purchase"]
-    c1{"Order status"} -->|"Accepted or WaitingForInvoice"| c3["You submit the invoice"]
-    c1 -->|"Created"| c2["Buyer confirms by email"] --> c3
-    c3 --> c4["CrediPay sends the boletos"]
-    c4 --> c5["Credit limit and open boletos page"]
+    c1{"Order status"} -->|"Accepted or<br>WaitingForInvoice"| c3["You submit<br>the invoice"]
+    c1 -->|"Created"| c2["Buyer confirms<br>by email"] --> c3
+    c3 --> c4["CrediPay sends<br>the boletos"]
+    c4 --> c5["Limit and<br>open boletos page"]
   end
   A --> B --> C
 ```
