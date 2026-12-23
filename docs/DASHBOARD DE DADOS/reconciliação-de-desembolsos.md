@@ -41,7 +41,7 @@ Cada linha representa uma transação dentro de um desembolso — um par de **NF
 | **Pago por**                    | Entidade responsável pela transferência. Pode ser a _Credix Finance Securitizadora III S.A._ ou o _CrediPay FIDC_.                                             |
 | **Referencia**                  | Identificador único da TED/PIX. Aparece na descrição da transferência no extrato bancário.                                                                     |
 | **Criado em**                   | Data de registro da transação na CrediPay. Para _Valor de face_ e _Taxa de desconto_, coincide com a data do desembolso.                                       |
-| **Numero NF** | Na NF-e, os 7 últimos dígitos do número da nota, extraídos da Chave NF. Útil para consulta rápida sem digitar a chave inteira. |
+| **Numero NF** | Na NF-e, os 7 últimos dígitos do número da nota, extraídos da Chave NF. Na NFS-e, o número que consta na nota. Útil para consulta rápida sem digitar a chave inteira. |
 | **Tipo Transacao**              | Natureza do lançamento. Veja [Tipos de transação](#tipos-de-transação).                                                                                        |
 | **Valor BRL**                   | Valor em reais. Positivo = pago pela CrediPay. Negativo = cobrado pela CrediPay. A soma de todos os valores de um mesmo _Referencia_ = valor total da TED/PIX. |
 | **Desembolsado em**             | Data do pagamento. Nos repasses do fundo para vendas sem antecipação, use essa data para localizar o crédito no extrato.                                                                                                        |
